@@ -6,7 +6,7 @@ exclude = ["e2e"]
 
 [workspace.package]
 # Also the Android versionName (android/app/build.gradle.kts reads it from here).
-version = "1.5.1"
+version = "1.5.2"
 edition = "2024"
 license = "MIT"
 
