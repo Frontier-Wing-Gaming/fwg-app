@@ -10,21 +10,35 @@ release as the en-US "What's new", and refuses to upload if it is empty or too l
 
 ## Pending release
 
-Version: **1.5.2**, versionCode **18**  
-Build: GitHub Actions → Play release → Run workflow with versionCode 18 (uploads to Internal
-testing), or locally `.\android\build.ps1 -Release -VersionCode 18`  
-Status: changes pending, not uploaded.
+Version: next after **1.5.2** (bump `version` in `Cargo.toml`), versionCode **19**  
+Build: GitHub Actions → Play release → Run workflow with versionCode 19 (uploads to Internal
+testing), or locally `.\android\build.ps1 -Release -VersionCode 19`  
+Status: nothing pending yet.
 
 ### Copy for Google Play — What's new
 
 Copy only the text inside this block:
 
 ```text
+```
+
+### Details
+
+## Submitted releases
+
+### 1.5.2 (versionCode 18) — Internal testing
+
+Uploaded to Internal testing on 2026-12-12 by the Play release workflow. Desktop builds are on the
+GitHub release `v1.5.2`.
+
+#### What's new (as submitted)
+
+```text
 • Modded servers can now offer a Modrinth .mrpack: when one is available, the server's modpack card has a download button for it.
 • Staff: the server form accepts a .mrpack file as the pack download.
 ```
 
-### Details
+#### Details
 
 - `GameDownload` reads the new optional `mrpack_url` from `/api/v1/games.php` (website change
   deployed 2026-12-12). Absent or `""` means no button, so older website responses still work.
@@ -32,8 +46,6 @@ Copy only the text inside this block:
 - Server page: "Download .mrpack (Modrinth) ↗" under "Get the modpack ↗", opening the link in the
   browser (the website serves `.mrpack` as a forced download).
 - Manage servers: the download field is now "PACK DOWNLOAD", with a hint for `.zip` or `.mrpack`.
-
-## Submitted releases
 
 ### 1.5.1 (versionCode 17) — Internal testing
 
