@@ -13,16 +13,25 @@ release as the en-US "What's new", and refuses to upload if it is empty or too l
 Version: next after **1.5.1** (bump `version` in `Cargo.toml`), versionCode **18**  
 Build: GitHub Actions → Play release → Run workflow with versionCode 18 (uploads to Internal
 testing), or locally `.\android\build.ps1 -Release -VersionCode 18`  
-Status: nothing pending yet.
+Status: changes pending, not uploaded.
 
 ### Copy for Google Play — What's new
 
 Copy only the text inside this block:
 
 ```text
+• Modded servers can now offer a Modrinth .mrpack: when one is available, the server's modpack card has a download button for it.
+• Staff: the server form accepts a .mrpack file as the pack download.
 ```
 
 ### Details
+
+- `GameDownload` reads the new optional `mrpack_url` from `/api/v1/games.php` (website change
+  deployed 2026-12-12). Absent or `""` means no button, so older website responses still work.
+- `view::mrpack_link` makes `/packs/…` paths absolute on the site root and accepts https URLs only.
+- Server page: "Download .mrpack (Modrinth) ↗" under "Get the modpack ↗", opening the link in the
+  browser (the website serves `.mrpack` as a forced download).
+- Manage servers: the download field is now "PACK DOWNLOAD", with a hint for `.zip` or `.mrpack`.
 
 ## Submitted releases
 

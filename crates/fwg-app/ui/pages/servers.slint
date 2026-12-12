@@ -381,6 +381,10 @@ export component ServerPage inherits Screen {
             text: "Get the modpack ↗";
             clicked => { AppState.open-url(AppState.server.pack-url); }
         }
+        if AppState.server.pack-mrpack-url != "": GhostButton {
+            text: "Download .mrpack (Modrinth) ↗";
+            clicked => { AppState.open-url(AppState.server.pack-mrpack-url); }
+        }
     }
 
     if root.found && AppState.server.join.length > 0: Card {

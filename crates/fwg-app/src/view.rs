@@ -5,7 +5,8 @@ use fwg_core::{
     format, games,
     markdown::{self, BlockKind, SpanStyle},
     models::{
-        Game, GameServerType, NewsItem, ServerState, ServerStatus, ServerStatusResponse, Streamer,
+        Game, GameDownload, GameServerType, NewsItem, ServerState, ServerStatus,
+        ServerStatusResponse, Streamer,
     },
     server_status, streams,
 };
@@ -19,6 +20,18 @@ use crate::{
 pub mod runescape;
 
 pub const STATUS_PAGE: &str = "https://status.frontierwinggaming.network/";
+
+/// Absolute link to a pack's Modrinth `.mrpack`, or `""` when it has none. The API gives a site
+/// path (`/packs/x.mrpack`) or an https URL; anything else is ignored.
+fn mrpack_link(site_root: &str, pack: Option<&GameDownload>) -> String {
+    match pack.and_then(|p| p.mrpack_url.as_deref()).map(str::trim) {
+        Some(url) if url.starts_with("https://") => url.to_owned(),
+        Some(path) if path.starts_with('/') && !path.starts_with("//") => {
+            format!("{site_root}{path}")
+        }
+        _ => String::new(),
+    }
+}
 
 fn model<T: Clone + 'static>(items: Vec<T>) -> ModelRc<T> {
     ModelRc::new(VecModel::from(items))
@@ -419,6 +432,7 @@ pub fn server_view(
             game.slug.as_deref().unwrap_or_default()
         )
         .into(),
+        pack_mrpack_url: mrpack_link(site_root, pack).into(),
         join: model(
             game.join
                 .iter()
@@ -495,6 +509,32 @@ mod tests {
         let (rows, eyebrow) = stream_rows(None);
         assert_eq!(rows.row_count(), 9);
         assert_eq!(eyebrow.as_str(), "0 CREATORS LIVE");
+    }
+
+    #[test]
+    fn mrpack_links() {
+        let root = "https://www.frontierwinggaming.network";
+        let dl = |u: Option<&str>| GameDownload {
+            mrpack_url: u.map(Into::into),
+            ..Default::default()
+        };
+        assert_eq!(
+            mrpack_link(root, Some(&dl(Some("/packs/bloocraft-dnd.mrpack")))),
+            "https://www.frontierwinggaming.network/packs/bloocraft-dnd.mrpack"
+        );
+        assert_eq!(
+            mrpack_link(root, Some(&dl(Some("https://cdn.example.com/p.mrpack")))),
+            "https://cdn.example.com/p.mrpack"
+        );
+        for bad in [
+            None,
+            Some(""),
+            Some("//evil.example/p.mrpack"),
+            Some("http://x/p.mrpack"),
+        ] {
+            assert_eq!(mrpack_link(root, Some(&dl(bad))), "");
+        }
+        assert_eq!(mrpack_link(root, None), "");
     }
 
     #[test]

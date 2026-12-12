@@ -285,11 +285,11 @@ export component EditServerPage inherits Screen {
             text <=> ServerState.form.modpack-manual;
         }
         if ServerState.form.modpack == "": Hint {
-            text: "Or a ready-made zip (e.g. a CurseForge export). Copy it into packs/ on the website first, then enter /packs/<file>.zip.";
+            text: "Or a ready-made pack file: a CurseForge export zip or a Modrinth .mrpack. Copy it into packs/ on the website first, then enter /packs/<file>.zip or /packs/<file>.mrpack.";
         }
-        if ServerState.form.modpack == "": Label { text: "ZIP DOWNLOAD"; }
+        if ServerState.form.modpack == "": Label { text: "PACK DOWNLOAD"; }
         if ServerState.form.modpack == "": Field {
-            placeholder: "/packs/MyPack-V1.zip";
+            placeholder: "/packs/MyPack-V1.zip or .mrpack";
             text <=> ServerState.form.dl-url;
         }
         if ServerState.form.modpack == "" && ServerState.form.dl-url != "": HorizontalLayout {

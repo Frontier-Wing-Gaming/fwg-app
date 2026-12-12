@@ -75,6 +75,9 @@ pub struct GameDownload {
     pub loader: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub mods: Option<i64>,
+    /// Modrinth `.mrpack` download (a `/packs/…` path or https URL); `""` or absent when there is none.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub mrpack_url: Option<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
@@ -864,6 +867,16 @@ pub struct RsCompetitionDetail {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn download_reads_mrpack_url() {
+        let d: GameDownload =
+            serde_json::from_str(r#"{"url":"/packs/a.zip","mrpack_url":"/packs/a.mrpack"}"#)
+                .unwrap();
+        assert_eq!(d.mrpack_url.as_deref(), Some("/packs/a.mrpack"));
+        let old: GameDownload = serde_json::from_str(r#"{"url":"/packs/a.zip"}"#).unwrap();
+        assert_eq!(old.mrpack_url, None);
+    }
 
     #[test]
     fn unknown_enum_values_fall_back() {
