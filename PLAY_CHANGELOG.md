@@ -10,27 +10,38 @@ release as the en-US "What's new", and refuses to upload if it is empty or too l
 
 ## Pending release
 
-Version: **1.5.3**, versionCode **19**  
-Build: GitHub Actions → Play release → Run workflow with versionCode 19 (uploads to Internal
-testing), or locally `.\android\build.ps1 -Release -VersionCode 19`  
-Status: changes pending, not uploaded.
+Version: next after **1.5.3** (bump `version` in `Cargo.toml`), versionCode **20**  
+Build: GitHub Actions → Play release → Run workflow with versionCode 20 (uploads to Internal
+testing), or locally `.\android\build.ps1 -Release -VersionCode 20`  
+Status: nothing pending yet.
 
 ### Copy for Google Play — What's new
 
 Copy only the text inside this block:
 
 ```text
-• RuneScape leaderboard: stats now update every hour instead of once a day, and each board shows the time of its last update.
 ```
 
 ### Details
 
-- The website's sync job saves hiscores hourly (deployed 2026-12-28), so older app versions get the
+## Submitted releases
+
+### 1.5.3 (versionCode 19) — Internal testing
+
+Uploaded to Internal testing on 2026-12-27 by the Play release workflow. No desktop release.
+
+#### What's new (as submitted)
+
+```text
+• RuneScape leaderboard: stats now update every hour instead of once a day, and each board shows the time of its last update.
+```
+
+#### Details
+
+- The website's sync job saves hiscores hourly (deployed 2026-12-27), so older app versions get the
   fresher data too; this release updates the wording.
 - Board note: "Updated hourly", with the last update's local date and time. Competition standings say
   "every hour". Quest points are still checked daily.
-
-## Submitted releases
 
 ### 1.5.2 (versionCode 18) — Internal testing
 
