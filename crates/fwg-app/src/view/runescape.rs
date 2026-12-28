@@ -125,10 +125,10 @@ pub fn footnote(board: &RsBoard) -> String {
         });
         text.push_str(" since the last update before this period began. Members who joined during it count from their first update. ");
     }
-    text.push_str("Updated daily from the official Jagex hiscores");
+    text.push_str("Updated hourly from the official Jagex hiscores");
     if let Some(updated) = &board.updated_at {
         text.push_str(", last on ");
-        text.push_str(&format::date_label(updated));
+        text.push_str(&format::datetime_label(updated));
     }
     text.push('.');
     text
@@ -281,8 +281,7 @@ pub fn competition(detail: &RsCompetitionDetail) -> CompetitionView {
     let footnote = match c.status {
         _ if rows.is_empty() && !upcoming => "Nobody on this board yet.".to_owned(),
         RsCompetitionStatus::Running => {
-            "Standings refresh every few hours. Final stats are captured just before the end."
-                .to_owned()
+            "Standings refresh every hour. Final stats are captured just before the end.".to_owned()
         }
         RsCompetitionStatus::Ended => "Final standings.".to_owned(),
         RsCompetitionStatus::Upcoming => String::new(),
@@ -340,7 +339,7 @@ fn game_lines(game: &RsProfileGame, lines: &mut Vec<RsLine>) {
     }
     if game.total_xp.is_none() && game.skills.is_empty() {
         lines.push(RsLine {
-            detail: "No stats yet. They appear after the next daily update.".into(),
+            detail: "No stats yet. They appear after the next update.".into(),
             ..line("note", "", "")
         });
         return;
@@ -490,8 +489,14 @@ mod tests {
         assert_eq!(row.detail.as_str(), "Total level 3,232 · Hiscores rank 34");
         assert_eq!(
             footnote(&all),
-            "Updated daily from the official Jagex hiscores, last on Nov 16, 2026."
+            "Updated hourly from the official Jagex hiscores, last on Nov 16, 2026."
         );
+        // The live API sends a full timestamp, shown with its local time.
+        let timed = RsBoard {
+            updated_at: Some("2026-11-16T21:22:21Z".into()),
+            ..all
+        };
+        assert!(footnote(&timed).contains(":22 "));
     }
 
     #[test]

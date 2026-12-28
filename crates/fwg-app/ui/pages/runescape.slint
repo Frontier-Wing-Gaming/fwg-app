@@ -202,7 +202,7 @@ export component RuneScapePage inherits Screen {
     action-text: "Close";
     action => { AppState.back(); }
 
-    Body { text: "Who in the wing is grinding hardest, on RuneScape 3 and Old School. Stats come from the official hiscores once a day."; }
+    Body { text: "Who in the wing is grinding hardest, on RuneScape 3 and Old School. Stats come from the official hiscores every hour."; }
 
     HorizontalLayout {
         spacing: 6px;
@@ -289,7 +289,7 @@ export component RuneScapePage inherits Screen {
         gap: 12px;
         Eyebrow { text: "GET ON THE BOARD"; }
         H2 { text: "Join the leaderboard"; }
-        Body { text: "Add your RuneScape 3 name, your Old School name, or both. Staff check each sign-up, then your stats are tracked once a day. Your RuneScape names and stats are public; your Discord name is only seen by staff."; }
+        Body { text: "Add your RuneScape 3 name, your Old School name, or both. Staff check each sign-up, then your stats are tracked every hour. Your RuneScape names and stats are public; your Discord name is only seen by staff."; }
         Label { text: "DISCORD USERNAME"; }
         Field {
             placeholder: "Discord username";
